@@ -1,7 +1,9 @@
 extends AnimatedSprite2D
 
-@onready var area:Area2D=$Area2D
+@onready var area:Area2D=$Area2DInitial
 @onready var FoodPosition:Marker2D=$"../Pan/FoodPosition"
+@onready var collision: CollisionShape2D = $Area2DInitial/CollisionShape2D
+@onready var new_collision:CollisionShape2D=$Area2DInitial/CollisionShape2Dnew
 
 var dragging:bool=false
 var drag_offset=Vector2.ZERO
@@ -9,8 +11,9 @@ var entered:bool=false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	new_collision.disabled=true
+	collision.disabled=false
+	
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and entered:
 		if event.button_index==MOUSE_BUTTON_LEFT and !event.pressed:
@@ -36,4 +39,7 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 
 func _on_area_2d_area_shape_entered(_area_rid: RID, _area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	entered=true
-	
+
+func _on_animation_finished() -> void:
+	collision.disabled=true
+	new_collision.disabled=false

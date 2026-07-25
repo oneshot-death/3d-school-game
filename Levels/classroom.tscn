@@ -44,7 +44,7 @@ size = Vector3(32, 1, 32)
 [node name="Chair" parent="." instance=ExtResource("2_i5tmy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3697151, 0, -0.69883335)
 
-[node name="Player" parent="." groups=["player"] instance=ExtResource("3_i5tmy")]
+[node name="Player" parent="." instance=ExtResource("3_i5tmy")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.33773738, 1, -1.075361)
 rotation_speed_degrees = 4.0
 
@@ -114,7 +114,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.450327, 0, 5.51831)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.32, 0, -0.395)
 
 [node name="TempLight" type="SpotLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.28731042, 0.9578375, 0, -0.9578375, 0.28731042, 1.0102315, 2.4035356, 4.349082)
+transform = Transform3D(1, 0, 0, 0, 0.28731042, 0.9578375, 0, -0.9578375, 0.28731042, -0.4236653, 2.4035356, 4.349082)
 
 [node name="Ceiling" type="Node" parent="."]
 

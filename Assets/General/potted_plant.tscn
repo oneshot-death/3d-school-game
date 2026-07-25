@@ -1,5 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://clvugpxu4ut4h"]
+[gd_scene load_steps=5 format=3 uid="uid://clvugpxu4ut4h"]
 
 [ext_resource type="PackedScene" uid="uid://nc68u0lnjh3c" path="res://Assets/General/ivy.glb" id="1_fnw16"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fnw16"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yw4pg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17v5y"]
+
 [node name="Sketchfab_Scene" instance=ExtResource("1_fnw16")]
+
+[node name="0307vase8_vase8_0" parent="Sketchfab_model/533995801e95460bb373f57cd2f5eb38_fbx/RootNode/0307vase8" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_fnw16")
+
+[node name="ivy leaf a 1-2_006_leaf a 2_0" parent="Sketchfab_model/533995801e95460bb373f57cd2f5eb38_fbx/RootNode/ivy leaf a 1-2_006" index="0"]
+material_override = SubResource("StandardMaterial3D_yw4pg")
+
+[node name="ivy leaf a 1-2_007_leaf a 2_0" parent="Sketchfab_model/533995801e95460bb373f57cd2f5eb38_fbx/RootNode/ivy leaf a 1-2_007" index="0"]
+material_override = SubResource("StandardMaterial3D_17v5y")
