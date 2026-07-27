@@ -26,6 +26,7 @@ enabled=PackedStringArray("res://addons/physics_collision_import_generator/plugi
 [global_group]
 
 player=""
+stay=""
 
 [input]
 

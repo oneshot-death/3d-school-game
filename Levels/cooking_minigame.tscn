@@ -1,10 +1,14 @@
-[gd_scene load_steps=11 format=3 uid="uid://we8wxsnfmvks"]
+[gd_scene load_steps=13 format=3 uid="uid://we8wxsnfmvks"]
 
 [ext_resource type="Texture2D" uid="uid://db5vuu8f2gasf" path="res://Assets/Kitchen/stove_cropped.jpg" id="1_cp0dv"]
 [ext_resource type="Script" uid="uid://bsmvc0ai8njdk" path="res://Levels/cooking_minigame.gd" id="1_vl7ry"]
 [ext_resource type="Texture2D" uid="uid://bnyu7r8ymmlon" path="res://Assets/Sprites/pan.png" id="2_cp0dv"]
 [ext_resource type="PackedScene" uid="uid://cplt06ldue0dc" path="res://Assets/Kitchen/draggable_food.tscn" id="2_h635q"]
 [ext_resource type="Texture2D" uid="uid://dtcorc7muhpdv" path="res://Assets/Sprites/cooking-sheet.png" id="3_cp0dv"]
+[ext_resource type="Texture2D" uid="uid://dxy5a1owbwifs" path="res://Assets/Sprites/plate-final-tired.png" id="6_nfc48"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6xssh"]
+radius = 277.20172
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h635q"]
 radius = 138.0
@@ -51,6 +55,17 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="Plate" type="Sprite2D" parent="." groups=["stay"]]
+position = Vector2(1052, 275)
+scale = Vector2(0.34999996, 0.35)
+texture = ExtResource("6_nfc48")
+
+[node name="Area2D" type="Area2D" parent="Plate" groups=["stay"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plate/Area2D"]
+position = Vector2(-157.14285, -62.85714)
+shape = SubResource("CircleShape2D_6xssh")
+
 [node name="Pan" type="Sprite2D" parent="."]
 position = Vector2(311.562, 528.587)
 scale = Vector2(1.1223367, 1.1176519)
@@ -78,6 +93,7 @@ position = Vector2(122.45701, -40.788162)
 position = Vector2(1130, 589)
 scale = Vector2(0.25, 0.25)
 
+[connection signal="area_shape_entered" from="Plate/Area2D" to="Food" method="_on_entered_plate"]
 [connection signal="area_shape_entered" from="Pan/Area2D" to="." method="_on_area_2d_area_shape_entered"]
 [connection signal="area_shape_entered" from="Pan/Area2D" to="Food" method="_on_area_2d_area_shape_entered"]
 [connection signal="animation_finished" from="Pan/EggCooking" to="Food" method="_on_egg_cooking_animation_finished"]

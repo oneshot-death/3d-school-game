@@ -22,7 +22,7 @@ region = Rect2(2790, 0, 1395, 786)
 [sub_resource type="SpriteFrames" id="SpriteFrames_m1xwg"]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 0.1,
 "texture": SubResource("AtlasTexture_70bqc")
 }, {
 "duration": 5.0,
@@ -31,7 +31,7 @@ animations = [{
 "duration": 5.0,
 "texture": SubResource("AtlasTexture_pypwg")
 }, {
-"duration": 1.0,
+"duration": 0.1,
 "texture": SubResource("AtlasTexture_kve6q")
 }],
 "loop": false,
@@ -64,4 +64,5 @@ shape = SubResource("CircleShape2D_vl7ry")
 
 [connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
 [connection signal="area_shape_entered" from="Area2DInitial" to="." method="_on_area_2d_area_shape_entered"]
+[connection signal="area_shape_exited" from="Area2DInitial" to="." method="_on_area_2d_initial_area_shape_exited"]
 [connection signal="input_event" from="Area2DInitial" to="." method="_on_area_2d_input_event"]
