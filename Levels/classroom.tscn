@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dufs03881x6hv"]
+[gd_scene load_steps=16 format=3 uid="uid://dufs03881x6hv"]
 
 [ext_resource type="PackedScene" uid="uid://ddxwbra1ge8jn" path="res://Assets/Table/table.tscn" id="1_cn5g2"]
 [ext_resource type="Script" uid="uid://dmtg1mky8mhtm" path="res://Levels/classroom.gd" id="1_h2dca"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://5r6mdmt83jlb" path="res://Assets/Structures/floor_ceiling_1.glb" id="8_rnmp5"]
 [ext_resource type="PackedScene" uid="uid://dg7es1inpwh26" path="res://Assets/Structures/wall_1.glb" id="9_djn46"]
 [ext_resource type="PackedScene" uid="uid://2njy44cq8fkn" path="res://Assets/Structures/window_2_single_no_glass.glb" id="10_uvqfh"]
+[ext_resource type="PackedScene" uid="uid://cflehsi5lyyye" path="res://Assets/Classroom/troffer_light_3d_model.glb" id="11_j0egw"]
+[ext_resource type="PackedScene" uid="uid://lf18hl2fv5l6" path="res://Assets/Classroom/chalkboard.glb" id="12_cp1as"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rcmfc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,6 +42,9 @@ use_collision = true
 size = Vector3(32, 1, 32)
 
 [node name="Table" parent="." instance=ExtResource("1_cn5g2")]
+
+[node name="Table2" parent="." instance=ExtResource("1_cn5g2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9998093, 0, 0)
 
 [node name="Chair" parent="." instance=ExtResource("2_i5tmy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3697151, 0, -0.69883335)
@@ -106,15 +111,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5791056, 0, 5.51831)
 [node name="wall_17" parent="Wall" instance=ExtResource("9_djn46")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.450327, 0, 5.51831)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Wall/wall_17"]
+[node name="wall_18" parent="Wall" instance=ExtResource("9_djn46")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.329582, 0, 5.51831)
 
 [node name="Window" type="Node" parent="."]
 
 [node name="window_2_single_no_glass2" parent="Window" instance=ExtResource("10_uvqfh")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.32, 0, -0.395)
-
-[node name="TempLight" type="SpotLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.28731042, 0.9578375, 0, -0.9578375, 0.28731042, -0.4236653, 2.4035356, 4.349082)
 
 [node name="Ceiling" type="Node" parent="."]
 
@@ -136,6 +139,15 @@ transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -3.894474, 2.9611015
 [node name="floor_ceiling_29" parent="Ceiling" instance=ExtResource("8_rnmp5")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -6.857615, 2.9611015, 1.1702175)
 
+[node name="floor_ceiling_31" parent="Ceiling" instance=ExtResource("8_rnmp5")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -1.0587496, 2.9611015, -1.6836815)
+
+[node name="floor_ceiling_32" parent="Ceiling" instance=ExtResource("8_rnmp5")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -3.894474, 2.9611015, -1.6836815)
+
+[node name="floor_ceiling_33" parent="Ceiling" instance=ExtResource("8_rnmp5")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -6.857615, 2.9611015, -1.6836815)
+
 [node name="floor_ceiling_23" parent="Ceiling" instance=ExtResource("8_rnmp5")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -1.1391267, 2.9611015, 4.1473303)
 
@@ -144,3 +156,42 @@ transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -3.9941335, 2.961101
 
 [node name="floor_ceiling_25" parent="Ceiling" instance=ExtResource("8_rnmp5")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -6.8240175, 2.9611015, 4.15642)
+
+[node name="TrofferLight" parent="." instance=ExtResource("11_j0egw")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 2.8132188, 4.0794287)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="TrofferLight"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.622176, 0)
+spot_range = 15.034
+spot_attenuation = 0.1
+spot_angle = 52.0
+
+[node name="TrofferLight2" parent="." instance=ExtResource("11_j0egw")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -5.0440016, 2.8132188, 4.0794287)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="TrofferLight2"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.622176, 0)
+spot_range = 15.034
+spot_attenuation = 0.1
+spot_angle = 52.0
+
+[node name="TrofferLight3" parent="." instance=ExtResource("11_j0egw")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 2.8132188, 0.73977375)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="TrofferLight3"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.622176, 0)
+spot_range = 15.034
+spot_attenuation = 0.1
+spot_angle = 52.0
+
+[node name="TrofferLight4" parent="." instance=ExtResource("11_j0egw")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -5.0440016, 2.8132188, 0.73977375)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="TrofferLight4"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.622176, 0)
+spot_range = 15.034
+spot_attenuation = 0.1
+spot_angle = 52.0
+
+[node name="ChalkBoard" parent="." instance=ExtResource("12_cp1as")]
+transform = Transform3D(-0.66, 0, -9.9657235e-08, 0, 0.66, 0, 9.9657235e-08, 0, -0.66, -2.6417844, 1.5342505, 5.396938)

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dd4d5w2wg7ka0"
+path="res://.godot/imported/professor_lines.dialogue-698a508d220bd518e0af514e6c446e1f.tres"
+
+[deps]
+
+source_file="res://Dialogues/professor_lines.dialogue"
+dest_files=["res://.godot/imported/professor_lines.dialogue-698a508d220bd518e0af514e6c446e1f.tres"]
+
+[params]
+
+defaults=true

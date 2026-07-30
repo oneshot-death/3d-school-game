@@ -11,17 +11,18 @@ config_version=5
 [application]
 
 config/name="school_game"
-run/main_scene="uid://we8wxsnfmvks"
+run/main_scene="uid://cmr6gx04nernq"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 GameState="*res://game_state.gd"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/physics_collision_import_generator/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/physics_collision_import_generator/plugin.cfg")
 
 [global_group]
 
@@ -69,6 +70,10 @@ Select={
 "events": [null, Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://Dialogues/professor_lines.dialogue")
 
 [rendering]
 

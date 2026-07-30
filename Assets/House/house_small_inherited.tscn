@@ -543,15 +543,20 @@ shape = SubResource("CapsuleShape3D_lrc2e")
 
 [node name="OmniLight3D" parent="Bedroom/Light" index="18" instance=ExtResource("12_7s6kc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8252277, 3.0938287, -18.067253)
+shadow_enabled = false
 
 [node name="OmniLight3D2" parent="Bedroom/Light" index="19" instance=ExtResource("12_7s6kc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6533525, 2.955719, -18.067253)
+shadow_enabled = false
 
 [node name="OmniLight3D3" parent="Bedroom/Light" index="20" instance=ExtResource("12_7s6kc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.504414, 2.7803676, -18.088295)
+shadow_enabled = false
 
 [node name="OmniLight3D4" parent="Bedroom/Light" index="21" instance=ExtResource("12_7s6kc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.745142, 2.9374254, -18.088295)
+shadow_enabled = false
 
 [node name="OmniLight3D5" parent="Bedroom/Light" index="22" instance=ExtResource("12_7s6kc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6204147, 2.8094032, -18.088295)
+shadow_enabled = false
