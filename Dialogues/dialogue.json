@@ -1,8 +1,10 @@
 {
 	"professor": [
-		"Look here dumass this is a random ass check jhsdbhjsbdjh sjhdsjhdv asdjhvashjdvashgjvd",
-		"Next line fushhhhh",
-        "Woah"
+		"Machine learning is a way for a system to improve its performance on a task through [b]experience[/b]. This can be represented as <P,T,E>, where P represents performance, T represents the task being performed, and E represents experience. Experience can be thought of as the training data used by the model. Training data is used to teach the model and is read multiple times, while testing data is used to evaluate the model and is read only once.",
+		"In supervised learning, the model learns from examples where the correct answer is already provided. The model receives an input, makes a prediction, compares that prediction with the correct answer and updates itself based on the difference. The model learns the relationship between the features and their labels so that it can predict the correct answer for new examples.",
+		"Unsupervised learning is different because there are no predefined correct answers. Instead, the goal is to find similarities, differences, or patterns within the available data. ",
+		"Reinforcement learning is different from both because the system interacts with an environment, chooses actions, and receives rewards or penalties based on those actions. Its goal is to find actions that maximize the total cumulative reward. An example would be learning to get better in a game of chess by getting rewarded for favourable decisions and getting penalised for unfavourable ones",
+		"Self-supervised learning uses unlabeled data but creates its own supervision. It does this through a pretext task, which is an automatically created task used to make the model learn useful patterns. Examples include hiding part of an image and asking the model to predict the missing part, predicting how much an image was rotated, or predicting the next word or token in text."
 	],
 
 	"stove": [

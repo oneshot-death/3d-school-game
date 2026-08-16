@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dufs03881x6hv"]
+[gd_scene load_steps=17 format=3 uid="uid://dufs03881x6hv"]
 
 [ext_resource type="PackedScene" uid="uid://ddxwbra1ge8jn" path="res://Assets/Table/table.tscn" id="1_cn5g2"]
 [ext_resource type="Script" uid="uid://dmtg1mky8mhtm" path="res://Levels/classroom.gd" id="1_h2dca"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://2njy44cq8fkn" path="res://Assets/Structures/window_2_single_no_glass.glb" id="10_uvqfh"]
 [ext_resource type="PackedScene" uid="uid://cflehsi5lyyye" path="res://Assets/Classroom/troffer_light_3d_model.glb" id="11_j0egw"]
 [ext_resource type="PackedScene" uid="uid://lf18hl2fv5l6" path="res://Assets/Classroom/chalkboard.glb" id="12_cp1as"]
+[ext_resource type="PackedScene" uid="uid://bhcaiq4guobvv" path="res://Levels/internal_dialog.tscn" id="13_8c7vf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rcmfc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -60,7 +61,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.2
 visible = false
 
 [node name="Stress" parent="." instance=ExtResource("7_yg7q3")]
-rate = 2.5
+rate = 0.5
 
 [node name="Floor" type="Node" parent="."]
 
@@ -195,3 +196,5 @@ spot_angle = 52.0
 
 [node name="ChalkBoard" parent="." instance=ExtResource("12_cp1as")]
 transform = Transform3D(-0.66, 0, -9.9657235e-08, 0, 0.66, 0, 9.9657235e-08, 0, -0.66, -2.6417844, 1.5342505, 5.396938)
+
+[node name="InternalDialog" parent="." instance=ExtResource("13_8c7vf")]

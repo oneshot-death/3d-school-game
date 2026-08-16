@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://bhcaiq4guobvv"]
+[gd_scene load_steps=4 format=3 uid="uid://bhcaiq4guobvv"]
 
 [ext_resource type="Script" uid="uid://ba625uaey70n3" path="res://Levels/internal_dialog.gd" id="1_64h8g"]
+[ext_resource type="Shader" uid="uid://7082yv0m1sd" path="res://UI/blur.gdshader" id="2_d5y3f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wabty"]
+shader = ExtResource("2_d5y3f")
+shader_parameter/blur_lod = 3.5
 
 [node name="InternalDialog" type="CanvasLayer"]
 script = ExtResource("1_64h8g")
@@ -10,20 +15,36 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 33.0
-offset_top = -128.0
-offset_right = -46.0
-offset_bottom = -22.0
+offset_left = 34.0
+offset_top = -187.0
+offset_right = -45.0
+offset_bottom = -81.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="TextureRect"]
+[node name="ColorRect" type="ColorRect" parent="TextureRect"]
+material = SubResource("ShaderMaterial_wabty")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.59607846, 0.59607846, 0.59607846, 0)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_right = -0.5
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 0.1
+wait_time = 0.05
+
+[node name="LineTimer" type="Timer" parent="."]
+wait_time = 2.5
