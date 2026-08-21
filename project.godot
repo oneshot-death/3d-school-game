@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 GameState="*res://game_state.gd"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/physics_collision_import_generator/plugin.cfg")

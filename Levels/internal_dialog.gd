@@ -17,10 +17,11 @@ func show_dialogue() -> void:
 	for line in dialogue["professor"]:
 		line_cooldown.start()
 		await  line_cooldown.timeout
-		var updating_line:String=""
-		for char in line:
-			updating_line=updating_line+char
-			dialogue_display.text=updating_line
-			
+		
+		dialogue_display.text=line
+		dialogue_display.visible_characters=0
+		
+		for i in range(dialogue_display.get_total_character_count()):
+			dialogue_display.visible_characters=i+1
 			cooldown.start()
 			await cooldown.timeout
