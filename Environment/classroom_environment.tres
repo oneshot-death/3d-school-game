@@ -8,7 +8,6 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_rcmfc")
 
 [resource]
-background_mode = 2
 sky = SubResource("Sky_e5dw2")
 tonemap_mode = 2
 glow_enabled = true

@@ -25,7 +25,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/physics_collision_import_generator/plugin.cfg")
+enabled=PackedStringArray("res://addons/physics_collision_import_generator/plugin.cfg", "res://addons/richtext2/plugin.cfg")
 
 [global_group]
 
@@ -81,3 +81,11 @@ locale/translations_pot_files=PackedStringArray("res://Dialogues/professor_lines
 [rendering]
 
 viewport/hdr_2d=true
+
+[richer_text_label]
+
+fonts={
+&"OpenSans-VariableFont_wdth,wght": "res://Font/OpenSans-VariableFont_wdth,wght.ttf",
+&"RobotoSlab-VariableFont_wght": "res://Font/RobotoSlab-VariableFont_wght.ttf",
+&"Terminus (TTF) 500": "res://Assets/Terminal/Terminus (TTF) 500.ttf"
+}

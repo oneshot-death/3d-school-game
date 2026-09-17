@@ -1,16 +1,24 @@
-[gd_scene load_steps=6 format=3 uid="uid://bhcaiq4guobvv"]
+[gd_scene load_steps=5 format=3 uid="uid://bhcaiq4guobvv"]
 
 [ext_resource type="Script" uid="uid://ba625uaey70n3" path="res://Levels/internal_dialog.gd" id="1_64h8g"]
-[ext_resource type="Shader" uid="uid://7082yv0m1sd" path="res://UI/blur.gdshader" id="2_d5y3f"]
 [ext_resource type="FontFile" uid="uid://l7oxvikpq2p8" path="res://Font/RobotoSlab-VariableFont_wght.ttf" id="3_wabty"]
 [ext_resource type="FontFile" uid="uid://bjtc1ox4h6n4c" path="res://Assets/Terminal/Terminus (TTF) 500.ttf" id="4_y1faq"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y1faq"]
-shader = ExtResource("2_d5y3f")
-shader_parameter/blur_lod = 3.5
+[sub_resource type="Environment" id="Environment_y1faq"]
+background_mode = 3
+glow_enabled = true
+glow_bloom = 0.3
+glow_blend_mode = 1
+glow_hdr_threshold = 4.0
+glow_hdr_scale = 1.63
+glow_hdr_luminance_cap = 100.4
+glow_map_strength = 0.5
 
 [node name="InternalDialog" type="CanvasLayer"]
 script = ExtResource("1_64h8g")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_y1faq")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 anchors_preset = 12
@@ -25,16 +33,16 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="ColorRect" type="ColorRect" parent="TextureRect"]
-material = SubResource("ShaderMaterial_y1faq")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.59607846, 0.59607846, 0.59607846, 0)
+color = Color(1.4667366, 1.4667366, 1.4667366, 0)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="TextureRect"]
+self_modulate = Color(3.2944162, 3.2944162, 3.2944162, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +51,7 @@ offset_left = -0.5
 offset_right = -0.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/default_color = Color(0.011764706, 0.28627452, 0.54901963, 1)
+theme_override_colors/default_color = Color(0.35, 0.85, 1.5, 1)
 theme_override_fonts/normal_font = ExtResource("3_wabty")
 theme_override_fonts/bold_font = ExtResource("4_y1faq")
 bbcode_enabled = true
