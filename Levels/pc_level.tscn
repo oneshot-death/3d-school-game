@@ -26,7 +26,7 @@ offset_left = 436.0
 offset_top = 389.0
 offset_right = 1397.0
 offset_bottom = 837.0
-theme_override_colors/default_color = Color(1, 0.54901963, 0, 1)
+theme_override_colors/default_color = Color(1.353256, 0.7509483, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_xw82a")
 theme_override_font_sizes/normal_font_size = 20
 

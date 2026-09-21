@@ -1,0 +1,106 @@
+[gd_scene load_steps=9 format=3 uid="uid://crprhip3jc6p0"]
+
+[ext_resource type="Script" uid="uid://bmfucxwxfjn3a" path="res://Levels/test.gd" id="1_p4erq"]
+[ext_resource type="Shader" uid="uid://7082yv0m1sd" path="res://UI/blur.gdshader" id="1_uvd1l"]
+[ext_resource type="Texture2D" uid="uid://cshuay4yv8e5l" path="res://Assets/Paper/paper.png" id="2_p4erq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f87w0"]
+shader = ExtResource("1_uvd1l")
+shader_parameter/strength = 3.30000015349012
+shader_parameter/mix_percentage = 0.3
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_afen0"]
+
+[sub_resource type="Animation" id="Animation_f87w0"]
+resource_name = "paper_move"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Paper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(258, 700), Vector2(258, 17)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundBlur:material:shader_parameter/mix_percentage")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.30000001425]
+}
+
+[sub_resource type="Animation" id="Animation_afen0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Paper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(258, 700)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundBlur:material:shader_parameter/mix_percentage")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w4v7x"]
+_data = {
+&"RESET": SubResource("Animation_afen0"),
+&"paper_move": SubResource("Animation_f87w0")
+}
+
+[node name="Test" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p4erq")
+
+[node name="BackgroundBlur" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_f87w0")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_afen0")
+
+[node name="Paper" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 700.0
+offset_right = 820.0
+offset_bottom = 1307.8705
+texture = ExtResource("2_p4erq")
+expand_mode = 1
+
+[node name="PaperAppear" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_w4v7x")
+}

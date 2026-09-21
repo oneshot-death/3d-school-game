@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dufs03881x6hv"]
+[gd_scene load_steps=16 format=3 uid="uid://dufs03881x6hv"]
 
 [ext_resource type="PackedScene" uid="uid://ddxwbra1ge8jn" path="res://Assets/Table/table.tscn" id="1_cn5g2"]
 [ext_resource type="Script" uid="uid://dmtg1mky8mhtm" path="res://Levels/classroom.gd" id="1_h2dca"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cflehsi5lyyye" path="res://Assets/Classroom/troffer_light_3d_model.glb" id="11_j0egw"]
 [ext_resource type="PackedScene" uid="uid://lf18hl2fv5l6" path="res://Assets/Classroom/chalkboard.glb" id="12_cp1as"]
 [ext_resource type="PackedScene" uid="uid://bhcaiq4guobvv" path="res://Levels/internal_dialog.tscn" id="13_8c7vf"]
+[ext_resource type="PackedScene" uid="uid://crprhip3jc6p0" path="res://Levels/test.tscn" id="15_cm7dd"]
 
 [node name="Classroom" type="Node3D"]
 script = ExtResource("1_h2dca")
@@ -186,3 +187,10 @@ spot_angle = 52.0
 transform = Transform3D(-0.66, 0, -9.9657235e-08, 0, 0.66, 0, 9.9657235e-08, 0, -0.66, -2.6417844, 1.5342505, 5.396938)
 
 [node name="InternalDialog" parent="." instance=ExtResource("13_8c7vf")]
+
+[node name="Test" parent="InternalDialog" instance=ExtResource("15_cm7dd")]
+visible = false
+
+[node name="WaitForTest" type="Timer" parent="InternalDialog"]
+wait_time = 0.5
+one_shot = true
