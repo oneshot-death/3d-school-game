@@ -194,3 +194,5 @@ visible = false
 [node name="WaitForTest" type="Timer" parent="InternalDialog"]
 wait_time = 0.5
 one_shot = true
+
+[connection signal="timeout" from="InternalDialog/WaitForTest" to="InternalDialog" method="_on_wait_for_test_timeout"]

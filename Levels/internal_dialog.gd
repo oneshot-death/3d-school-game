@@ -30,4 +30,7 @@ func show_dialogue() -> void:
 	
 	dialogue_display.visible_characters=0 #reintialising back
 	WaitForTest.start()
+
+
+func _on_wait_for_test_timeout() -> void:
 	test.appear()

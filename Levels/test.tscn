@@ -1,8 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://crprhip3jc6p0"]
+[gd_scene load_steps=11 format=3 uid="uid://crprhip3jc6p0"]
 
 [ext_resource type="Script" uid="uid://bmfucxwxfjn3a" path="res://Levels/test.gd" id="1_p4erq"]
 [ext_resource type="Shader" uid="uid://7082yv0m1sd" path="res://UI/blur.gdshader" id="1_uvd1l"]
 [ext_resource type="Texture2D" uid="uid://cshuay4yv8e5l" path="res://Assets/Paper/paper.png" id="2_p4erq"]
+[ext_resource type="FontFile" uid="uid://l7oxvikpq2p8" path="res://Font/RobotoSlab-VariableFont_wght.ttf" id="4_f87w0"]
+[ext_resource type="FontFile" uid="uid://bjtc1ox4h6n4c" path="res://Assets/Terminal/Terminus (TTF) 500.ttf" id="5_afen0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f87w0"]
 shader = ExtResource("1_uvd1l")
@@ -10,34 +12,6 @@ shader_parameter/strength = 3.30000015349012
 shader_parameter/mix_percentage = 0.3
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_afen0"]
-
-[sub_resource type="Animation" id="Animation_f87w0"]
-resource_name = "paper_move"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Paper:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(258, 700), Vector2(258, 17)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("BackgroundBlur:material:shader_parameter/mix_percentage")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 0.30000001425]
-}
 
 [sub_resource type="Animation" id="Animation_afen0"]
 length = 0.001
@@ -64,6 +38,34 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.3]
+}
+
+[sub_resource type="Animation" id="Animation_f87w0"]
+resource_name = "paper_move"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Paper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(258, 700), Vector2(258, 17)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundBlur:material:shader_parameter/mix_percentage")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.50000002375]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w4v7x"]
@@ -96,9 +98,54 @@ layout_mode = 0
 offset_left = 258.0
 offset_top = 700.0
 offset_right = 820.0
-offset_bottom = 1307.8705
+offset_bottom = 1307.872
 texture = ExtResource("2_p4erq")
 expand_mode = 1
+
+[node name="Heading" type="RichTextLabel" parent="Paper"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 68.0
+offset_right = -79.0
+offset_bottom = 143.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("4_f87w0")
+theme_override_font_sizes/normal_font_size = 28
+theme_override_font_sizes/bold_font_size = 28
+bbcode_enabled = true
+text = "[b]GENERIC[/b]
+ UNIVERSITY OF
+TECHNOLOGY"
+horizontal_alignment = 1
+
+[node name="Question1" type="RichTextLabel" parent="Paper"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 33.0
+offset_top = 135.0
+offset_bottom = 246.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_f87w0")
+text = "1. What does E represent in <P,T,E>?
+"
+
+[node name="ItemList" type="ItemList" parent="Paper/Question1"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 29.0
+offset_right = 456.0
+offset_bottom = 106.0
+theme_override_fonts/font = ExtResource("5_afen0")
+theme_override_font_sizes/font_size = 12
+item_count = 4
+item_0/text = "Carmela shut the door"
+item_1/text = "Carmela don't shut the door"
+item_2/text = "Shum pulp"
+item_3/text = "Catching not pitching?"
 
 [node name="PaperAppear" type="AnimationPlayer" parent="."]
 libraries = {
