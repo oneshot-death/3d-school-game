@@ -1,48 +1,48 @@
 {
   "questions": [
-    {
-      "id": 1,
-      "question": "Which language is primarily used with Godot?",
-      "options": [
-        "Python",
-        "GDScript",
-        "Java",
-        "C#"
-      ],
-      "correct_index": 1
-    },
-    {
-      "id": 2,
-      "question": "Which node is commonly used to display formatted text?",
-      "options": [
-        "Sprite2D",
-        "CharacterBody2D",
-        "RichTextLabel",
-        "Camera2D"
-      ],
-      "correct_index": 2
-    },
-    {
-      "id": 3,
-      "question": "Which file format are we using to store the questions?",
-      "options": [
-        "XML",
-        "JSON",
-        "CSV",
-        "TXT"
-      ],
-      "correct_index": 1
-    },
-    {
-      "id": 4,
-      "question": "Which node allows you to display a selectable list of items?",
-      "options": [
-        "ItemList",
-        "Label",
-        "TextureRect",
-        "Panel"
-      ],
-      "correct_index": 0
-    }
+	{
+	  "id": 1,
+	  "question": "1. Which language is primarily used with Godot?",
+	  "options": [
+		"A. Python",
+		"B. GDScript",
+		"C. Java",
+        "D. C#"
+	  ],
+	  "correct_index": 1
+	},
+	{
+	  "id": 2,
+	  "question": "2. Which node is commonly used to display formatted text?",
+	  "options": [
+		"A. Sprite2D",
+		"B. CharacterBody2D",
+		"C. RichTextLabel",
+        "D. Camera2D"
+	  ],
+	  "correct_index": 2
+	},
+	{
+	  "id": 3,
+	  "question": "3. Which file format are we using to store the questions?",
+	  "options": [
+		"A. XML",
+		"B. JSON",
+		"C. CSV",
+        "D. TXT"
+	  ],
+	  "correct_index": 1
+	},
+	{
+	  "id": 4,
+	  "question": "4. Which node allows you to display a selectable list of items?",
+	  "options": [
+		"A. ItemList",
+		"B. Label",
+		"C. TextureRect",
+        "D. Panel"
+	  ],
+	  "correct_index": 0
+	}
   ]
 }

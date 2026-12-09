@@ -126,7 +126,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_left = 33.0
 offset_top = 135.0
-offset_bottom = 246.0
+offset_bottom = 260.0
 grow_horizontal = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("4_f87w0")
@@ -138,8 +138,10 @@ layout_mode = 0
 offset_left = -1.0
 offset_top = 29.0
 offset_right = 456.0
-offset_bottom = 106.0
-theme_override_fonts/font = ExtResource("5_afen0")
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_f87w0")
 theme_override_font_sizes/font_size = 12
 item_count = 4
 item_0/text = "Carmela shut the door"
@@ -153,7 +155,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_left = 33.0
 offset_top = 274.0
-offset_bottom = 385.0
+offset_bottom = 398.0
 grow_horizontal = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("4_f87w0")
@@ -165,8 +167,10 @@ layout_mode = 0
 offset_left = -1.0
 offset_top = 29.0
 offset_right = 456.0
-offset_bottom = 106.0
-theme_override_fonts/font = ExtResource("5_afen0")
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_f87w0")
 theme_override_font_sizes/font_size = 12
 item_count = 4
 item_0/text = "Carmela shut the door"
@@ -180,7 +184,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_left = 33.0
 offset_top = 430.0
-offset_bottom = 541.0
+offset_bottom = 556.0
 grow_horizontal = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("4_f87w0")
@@ -192,8 +196,10 @@ layout_mode = 0
 offset_left = -1.0
 offset_top = 29.0
 offset_right = 456.0
-offset_bottom = 106.0
-theme_override_fonts/font = ExtResource("5_afen0")
+offset_bottom = 121.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_f87w0")
 theme_override_font_sizes/font_size = 12
 item_count = 4
 item_0/text = "Carmela shut the door"
@@ -201,7 +207,55 @@ item_1/text = "Carmela don't shut the door"
 item_2/text = "Shum pulp"
 item_3/text = "Catching not pitching?"
 
+[node name="NextButton" type="Button" parent="Paper"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.091000006
+anchor_top = 0.09200001
+anchor_right = 0.091000006
+anchor_bottom = 0.09200001
+offset_left = 385.858
+offset_top = 504.07578
+offset_right = 473.858
+offset_bottom = 529.0758
+theme_override_fonts/font = ExtResource("5_afen0")
+text = "Next"
+
+[node name="PrevButton" type="Button" parent="Paper"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.091000006
+anchor_top = 0.09200001
+anchor_right = 0.091000006
+anchor_bottom = 0.09200001
+offset_left = 0.8579979
+offset_top = 504.07578
+offset_right = 88.858
+offset_bottom = 529.0758
+theme_override_fonts/font = ExtResource("5_afen0")
+text = "Prev"
+
+[node name="SubmitButton" type="Button" parent="Paper"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.091000006
+anchor_top = 0.09200001
+anchor_right = 0.091000006
+anchor_bottom = 0.09200001
+offset_left = 182.358
+offset_top = 500.57578
+offset_right = 292.358
+offset_bottom = 532.5758
+theme_override_fonts/font = ExtResource("5_afen0")
+text = "Submit"
+
 [node name="PaperAppear" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_w4v7x")
 }
+
+[connection signal="pressed" from="Paper/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="Paper/PrevButton" to="." method="_on_prev_button_pressed"]
+[connection signal="pressed" from="Paper/SubmitButton" to="." method="_on_submit_button_pressed"]
