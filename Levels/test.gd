@@ -11,6 +11,7 @@ var total:int=0
 @onready var NextButton:Button=$Paper/NextButton
 @onready var PrevButton:Button=$Paper/PrevButton
 @onready var SubmitButton:Button=$Paper/SubmitButton
+@onready var Splatter=$Paper/Splatter
 
 @onready var questions_per_page:int=3
 @onready var PaperAppear: AnimationPlayer = $PaperAppear
@@ -86,6 +87,7 @@ func display_question() -> void:
 			#question_texts[i].clear()
 			#options_lists[i].clear()
 			
+	Splatter.show_page(current_page_number)
 	update_navigation()
 		
 
