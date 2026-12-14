@@ -1,0 +1,16 @@
+[gd_resource type="Theme" load_steps=4 format=3]
+
+[ext_resource type="FontFile" uid="uid://l7oxvikpq2p8" path="res://Font/RobotoSlab-VariableFont_wght.ttf" id="1_font"]
+[ext_resource type="StyleBox" uid="uid://7rq3b3578l0l" path="res://UI/MCQ/testoptions.tres" id="2_panel"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[resource]
+ItemList/colors/font_color = Color(0, 0, 0, 1)
+ItemList/colors/font_hovered_color = Color(0.10980392, 0.22352941, 0.73333335, 1)
+ItemList/colors/font_hovered_selected_color = Color(0.5254902, 0.003921569, 0.06666667, 1)
+ItemList/colors/font_selected_color = Color(0.5254902, 0.003921569, 0.06666667, 1)
+ItemList/font_sizes/font_size = 12
+ItemList/fonts/font = ExtResource("1_font")
+ItemList/styles/focus = SubResource("StyleBoxEmpty_focus")
+ItemList/styles/panel = ExtResource("2_panel")

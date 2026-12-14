@@ -1,10 +1,13 @@
-[gd_scene load_steps=11 format=3 uid="uid://crprhip3jc6p0"]
+[gd_scene load_steps=14 format=3 uid="uid://crprhip3jc6p0"]
 
 [ext_resource type="Script" uid="uid://bmfucxwxfjn3a" path="res://Levels/test.gd" id="1_p4erq"]
 [ext_resource type="Shader" uid="uid://7082yv0m1sd" path="res://UI/blur.gdshader" id="1_uvd1l"]
 [ext_resource type="Texture2D" uid="uid://cshuay4yv8e5l" path="res://Assets/Paper/paper.png" id="2_p4erq"]
 [ext_resource type="FontFile" uid="uid://l7oxvikpq2p8" path="res://Font/RobotoSlab-VariableFont_wght.ttf" id="4_f87w0"]
 [ext_resource type="FontFile" uid="uid://bjtc1ox4h6n4c" path="res://Assets/Terminal/Terminus (TTF) 500.ttf" id="5_afen0"]
+[ext_resource type="Theme" path="res://UI/MCQ/mcq_theme.tres" id="6_mcqtheme"]
+[ext_resource type="Texture2D" uid="uid://uskoy2s0gdy0" path="res://Assets/Paper/splatter_pixabay.svg" id="7_mkyii"]
+[ext_resource type="Script" path="res://UI/MCQ/misprint_splatter.gd" id="8_misprint"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f87w0"]
 shader = ExtResource("1_uvd1l")
@@ -94,11 +97,13 @@ grow_vertical = 2
 texture = SubResource("PlaceholderTexture2D_afen0")
 
 [node name="Paper" type="TextureRect" parent="."]
+clip_children = 2
 layout_mode = 0
 offset_left = 258.0
 offset_top = 700.0
 offset_right = 820.0
 offset_bottom = 1307.872
+theme = ExtResource("6_mcqtheme")
 texture = ExtResource("2_p4erq")
 expand_mode = 1
 
@@ -139,10 +144,6 @@ offset_left = -1.0
 offset_top = 29.0
 offset_right = 456.0
 offset_bottom = 125.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("4_f87w0")
-theme_override_font_sizes/font_size = 12
 item_count = 4
 item_0/text = "Carmela shut the door"
 item_1/text = "Carmela don't shut the door"
@@ -168,10 +169,6 @@ offset_left = -1.0
 offset_top = 29.0
 offset_right = 456.0
 offset_bottom = 122.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("4_f87w0")
-theme_override_font_sizes/font_size = 12
 item_count = 4
 item_0/text = "Carmela shut the door"
 item_1/text = "Carmela don't shut the door"
@@ -197,10 +194,6 @@ offset_left = -1.0
 offset_top = 29.0
 offset_right = 456.0
 offset_bottom = 121.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("4_f87w0")
-theme_override_font_sizes/font_size = 12
 item_count = 4
 item_0/text = "Carmela shut the door"
 item_1/text = "Carmela don't shut the door"
@@ -250,6 +243,21 @@ offset_right = 292.358
 offset_bottom = 532.5758
 theme_override_fonts/font = ExtResource("5_afen0")
 text = "Submit"
+
+[node name="Splatter" type="TextureRect" parent="Paper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_mkyii")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("8_misprint")
+coverage = 0.1
+blob_scale = 10.0
 
 [node name="PaperAppear" type="AnimationPlayer" parent="."]
 libraries = {
