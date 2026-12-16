@@ -64,9 +64,6 @@ func display_question() -> void:
 		question_texts[i].text = ""
 		options_lists[i].clear()
 		
-		question_texts[i].show()
-		options_lists[i].show()
-		
 		if question_index<questions.size():
 			
 			var question = questions[question_index]
@@ -84,8 +81,6 @@ func display_question() -> void:
 		else:
 			question_texts[i].hide()
 			options_lists[i].hide()
-			#question_texts[i].clear()
-			#options_lists[i].clear()
 			
 	Splatter.show_page(current_page_number)
 	update_navigation()
