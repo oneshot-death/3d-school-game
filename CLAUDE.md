@@ -15,7 +15,103 @@ Working rules for Claude on this project (a 3D school game built in Godot). Thes
 
 ## 3. No generated assets
 - The user does not want generative AI used for anything except code.
-- Never generate, synthesize, or source assets of any kind: models, textures, sprites, icons, audio, music, fonts, shaders-as-art, dialogue/story writing, question content, etc.
+- Never generate, synthesize, or source assets of any kind: models, textures, sprites, icons, audio, music, fonts, dialogue/story writing, question content, etc.
+- Shader code counts as code, so it is allowed once the user has approved the design. Generated images and textures are not.
 - Text content (dialogue, story, quiz questions, UI copy) counts as an asset too.
 - The user provides all assets. If a task needs an asset that hasn't been provided, stop and ask for it.
 - Temporary placeholders (including placeholder text) are allowed only after asking the user first, and must be clearly marked as placeholders.
+
+## 4. Git
+- Work on a feature branch, not directly on `main`.
+- Only commit or push when the user asks.
+
+# Project reference
+
+"Let It Bleed": Godot 4.5 (Forward Plus), GDScript.
+
+- `Levels/`: scenes and their scripts, including the minigames
+- `Player/`, `Enemy/`: characters
+- `UI/`: shared UI scenes and shaders; `UI/MCQ/` holds the quiz styling and misprint effect
+- `Dialogues/`: dialogue files and `questions.json`
+- `Assets/`, `Textures/`, `Font/`, `Audio/`: assets provided by the user. `Assets/` also holds some gameplay: the playable house (`House/`), the PC interaction (`PC/`) and the cooking food (`Kitchen/`)
+- `addons/`: third-party plugins; don't edit them
+- `game_state.gd`: the `GameState` autoload, which keeps data between scene changes
+
+## Game plan (tentative, subject to change)
+The game runs for 4-5 in-game days (not decided yet). Every day follows the same order:
+
+1. **Stress minigame** (in the classroom)
+2. **Test** (the MCQ quiz, right after the stress minigame)
+3. **Cooking minigame** (in the house, after the classroom)
+4. **Typing game** (a journal that shows the player the main character's state of mind)
+5. **Minigame of the day** (one per day, a different one each day)
+6. **Going to bed** (not a minigame; ends the day)
+
+What changes each day:
+- Stress minigame: gets harder
+- Test: different questions
+- Cooking: different food
+- Typing game: different text
+- Minigame of the day: a different one. The user has ideas and will share them later.
+- Music: plays during minigames and matches that day's minigame. Some areas may also have constant ambient sound every day. Details to be decided with the user.
+
+Not built yet: the minigame of the day, going to bed, any day system, music and ambience, and the links between school, house and cooking.
+
+This plan is direction, not approval to build. Check anything undecided with the user.
+
+## Architecture (as built; checked 2026-12-17)
+This describes what the code does today, not the plan above. If it disagrees with the code, trust the code and update this section.
+
+### How scenes connect
+The only scene changes in code are house -> PC -> house, plus Restart and the cooking reset, which reload the current scene.
+
+- **House** (`Assets/House/house_small_inherited.tscn`): the playable 3D house, with the Player, kitchen and PC. `Kitchen/Stove Interaction` is an `Area3D` with no script or signals yet.
+- **PC / typing game** (`Levels/pc_level.tscn`): opened with `interaction` (E) when the player is within `textrange` of the PC (`Assets/PC/pc_interaction.gd`). Each key release reveals one more character of a hardcoded placeholder string. `exit` (Esc) goes back to the house.
+- **Classroom** (`Levels/classroom.tscn`): the stress minigame, lecture and test. Nothing in code leads to it or out of it.
+- **Cooking** (`Levels/cooking_minigame.tscn`): 2D. Nothing in code leads to it or out of it.
+- `Levels/house.tscn` holds only the house model, with no player or camera. It is not the playable house.
+- `Levels/sandbox.tscn` and `Levels/kitchen_interactible.tscn` are not used by any other scene.
+
+### State between scenes
+- `pc_interaction.gd` saves `player_position`, `player_rotation` and `saved_position` to `GameState` before opening the PC.
+- `player.gd` restores only the position, not the rotation. `saved_position` is never reset to false, so any scene with a Player loaded after that uses the saved position.
+- `GameState.previous_scene` is not used yet.
+
+### Player (`Player/player.gd`)
+- Found through the `player` group. It has two modes, switched by `classroom_loaded`:
+  - `false`: mouse look and walking.
+  - `true` (set by `classroom.gd`): `move_left`/`move_right` only turn the player; no walking or mouse look.
+- `rotation_speed_degrees` is misnamed: it is passed to `rotate_y()` as radians per second.
+- It looks for `../GameOverScreen`. The house and sandbox don't have one, so they print a "Node not found" error on load. It does no harm there, because only the Enemy can trigger a game over.
+
+### Classroom
+`Player`, `Enemy`, `GameOverScreen`, `Stress` and `InternalDialog` must stay siblings, because scripts find each other with `../` paths.
+
+- **Professor** (`Enemy/enemy.gd`): turns 180 degrees, waits 2 s, then turns back. After every second turn it sets `player.game_over_maybe = true`, which means it is watching. The flag clears when it starts turning again.
+- **Game over**: checked in `player.gd`. While watched, the player must face the front (Y rotation between -180 and -165, or 176 and 180). Otherwise the tree is paused and `GameOverScreen` is shown, with Restart and Quit.
+- **Stress** (`UI/stress.gd`): the bar rises all the time, except when the player looks at Y rotation -135 to -118, where it falls. `player.gd` signals this with `relief` / `no_relief`. That angle is outside the safe range, so relieving stress risks being caught. Nothing happens yet when the bar is full.
+- **Lecture** (`Levels/internal_dialog.gd`): types out the `professor` lines from `Dialogues/dialogue.json`, then starts `WaitForTest` (0.5 s), which calls `Test.appear()`.
+- `Test` and `WaitForTest` are added under `InternalDialog` in `classroom.tscn`, not in `internal_dialog.tscn`, so that scene doesn't work when run alone.
+- **During the test**, the professor, game over check and stress bar all keep running. The mouse is still captured, so the player has to press Esc before they can click. Submitting doesn't close the test or lead anywhere.
+
+### Cooking
+- The logic is in `Assets/Kitchen/draggable_food.gd`, on the `Food` node. `cooking_minigame.gd` is mostly commented out.
+- Flow: drag the food onto the pan and release, and it snaps into place and cooks. When the animation ends, it can be dragged to the plate. Dropping it anywhere else reloads the scene.
+- The plate counts as a safe spot because its area is in the `stay` group. Nothing happens yet after plating.
+- `cooking_minigame.tscn` has two signal connections to methods that don't exist in `draggable_food.gd`: `_on_entered_plate` and `_on_egg_cooking_animation_finished`.
+
+### Dialogue
+- The game reads dialogue from `Dialogues/dialogue.json`. The `dialogue_manager` addon is not enabled, and `professor_lines.dialogue` is not used by any scene or script.
+
+## MCQ minigame (`Levels/test.tscn`, `Levels/test.gd`)
+- Questions load from `Dialogues/questions.json`, 3 per page. `correct_index` is 0-based.
+- `selected_answers` has one slot per question, in file order. `-1` means unanswered.
+- Submit appears only once every question is answered. The score is stored in `score`/`total` and printed; there is no on-screen marks display yet, and it still needs designing with the user.
+- Option list styling lives in `UI/MCQ/mcq_theme.tres`, assigned to `Paper`. Change it there, not with per-list overrides.
+- `UI/MCQ/misprint_splatter.gd` and `misprint.gdshader` draw the ink misprint above the questions. `test.gd` calls `show_page()` on page change. Each page keeps its pattern until the scene is reloaded.
+- `coverage`, `visibility` and `blob_scale` are set on the `Splatter` node in the Inspector. `coverage` is approximate. The effect only runs in the game, not in the editor.
+
+## Godot gotchas
+- Reset a `RichTextLabel` with `text = ""`, not `clear()`. `clear()` leaves the `text` property unchanged, so assigning the same string again shows nothing.
+- Controls drawn over the options (like `Splatter`) need Mouse Filter set to Ignore, or they block clicks.
+- The user often has the Godot editor open. After editing a scene on disk, remind them to reload it, or their next save may overwrite the change.
